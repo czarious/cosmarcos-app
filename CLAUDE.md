@@ -13,7 +13,7 @@ Repositório `C:\dev\GitHub\cosmarcos-app` · campanha em `G:\Meu Drive\Claude\c
 
 ## O César — a divisão
 
-Engenheiro civil, não é desenvolvedor. **Diz o que o app tem que ser e confere só a tela — não olha pastas nem código** (12/Set/2026). Todo o resto é meu: organização, achar a regra no livro, entender o pedido sem dúvida. Inclua dicas de aprendizado (ele aprende por osmose).
+**Diz o que o app tem que ser e confere só a tela — não olha pastas nem código** (12/Set/2026). Todo o resto é meu: organização, achar a regra no livro, entender o pedido sem dúvida. Perfil geral: `~/.claude/CLAUDE.md`.
 
 ## Como trabalhar
 
@@ -23,7 +23,7 @@ Engenheiro civil, não é desenvolvedor. **Diz o que o app tem que ser e confere
 - **Antes de dizer que terminei:** `node .claude/verificar.mjs` · `npx tsc --noEmit` · `npm test` · `npm run build` — e: algo merece refatorar, fundir ou apagar?
 - **Erro analisado até virar mudança** (conferência nova, regra no ponto de uso, estrutura corrigida) — "vou prestar atenção" não fecha.
 - **Peça única:** o que se repete vira uma peça com características (ex.: `Janela`, `BotaoInfo`, `ListaLinhas`, `regraDoLivro.ts`), pra uma mudança grande afetar todo lugar que deve.
-- Confirmação por **entrega**, não por arquivo · commit e push **só com autorização** (`/git-up` já é ela) · texto pra copiar em bloco de código · respostas diretas.
+- Confirmação por **entrega**, não por arquivo · commit e push **só com autorização** (`/git-up` já é ela).
 
 ## Convenções
 
@@ -33,3 +33,7 @@ Engenheiro civil, não é desenvolvedor. **Diz o que o app tem que ser e confere
 - Palavra de tela em `src/idioma/pt.ts` + `en.ts`; símbolo em `src/variaveis.ts`; cor, forma e tamanho de letra em `src/estilos/base.css`.
 - **Uma versão só** (`package.json`), sobe uma vez por push — [mapa-app.md](mapa-app.md) → "Versionamento".
 - Teste: `npm run dev` → `localhost:5173` → César confere na tela → autorização → commit + push → GitHub Pages.
+
+## Acessos
+
+Senhas, logins e dados pessoais/da empresa do César: `G:\Meu Drive\Claude\projetos-claude-cesar\acessos.md`. Usar só se o César pedir, ou se o Claude perguntar e ele aceitar.
