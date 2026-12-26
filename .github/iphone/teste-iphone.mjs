@@ -139,7 +139,7 @@ try {
   await p.locator('.engrenagem').click()
   await p.getByRole('button', { name: 'Pequeno', exact: true }).click()
   await p.locator('.cr-overlay .cr-fechar').click()
-  passo('alvos de toque ≥ 44px', toquePequeno.size === 0, [...toquePequeno.values()].join(' · ').slice(0, 600) || 'todos')
+  passo('alvos de toque ≥ 44px e campos com letra ≥ 16px', toquePequeno.size === 0, [...toquePequeno.values()].join(' · ').slice(0, 600) || 'todos')
 
   // Exportar e backup: o arquivo baixa?
   for (const [rotulo, nome] of [['Exportar pro Shards', 'exportar'], ['Baixar backup', 'backup']]) {

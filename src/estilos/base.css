@@ -74,6 +74,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent; /* sem o clarão cinza do navegador a cada toque */
+  overscroll-behavior-y: none; /* puxar a página pra baixo não recarrega o app no meio do jogo */
 }
 
 /* ── ÁREA DE TOQUE INVISÍVEL ─────────────────────────
@@ -977,7 +979,7 @@ body {
 
 .esp-nova {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: 1fr auto; /* tipo em cima; nome e botão embaixo: os três na mesma linha espremiam o nome */
   gap: 0.4rem;
   margin-top: 0.6rem;
 }
@@ -994,6 +996,15 @@ body {
   background: var(--cor-campo);
   border: 1px solid var(--cor-borda);
   border-radius: 6px;
+}
+
+.esp-nova select,
+.esp-nova input {
+  font-size: 1rem; /* 16px: ver .condicoes .cr-input */
+}
+
+.esp-nova select {
+  grid-column: 1 / -1;
 }
 
 .esp-adicionar {
@@ -1136,7 +1147,7 @@ body {
 
 .talento-vaga-select {
   font-family: var(--fonte);
-  font-size: 0.85rem;
+  font-size: 1rem; /* 16px: ver .condicoes .cr-input */
   padding: 0.5rem 0.55rem;
   min-height: var(--alvo-toque);
   color: var(--cor-texto);
@@ -1637,7 +1648,7 @@ label.linha-item input[type='checkbox'] {
 
 .talento-vaga-texto {
   font-family: var(--fonte);
-  font-size: 0.85rem;
+  font-size: 1rem; /* 16px: ver .condicoes .cr-input */
   padding: 0.5rem 0.55rem;
   min-height: var(--alvo-toque);
   color: var(--cor-texto);
@@ -2356,7 +2367,8 @@ label.linha-item input[type='checkbox'] {
 /* .cr-input nasceu pro número grande do ControleRecurso — aqui fica compacto */
 .condicoes .cr-input {
   width: auto;
-  font-size: 0.9rem;
+  max-width: 100%; /* a lista de gravidade saía da tela */
+  font-size: 1rem; /* campo abaixo de 16px faz o iPhone dar zoom sozinho */
   padding: 0.35rem 0.5rem;
   margin-bottom: 0;
 }

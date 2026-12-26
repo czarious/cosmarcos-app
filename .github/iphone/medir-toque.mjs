@@ -9,11 +9,14 @@
  * Exceção decidida: o topo fixo (premissas.md → "Letra maior e alvo de toque").
  * Ali o mínimo é 24px, o da WCAG.
  *
+ * Campo de digitar ou escolher precisa de letra de 16px: abaixo disso o iPhone dá zoom sozinho.
+ *
  * Devolve só os problemas, um por classe: { classe, texto, problema }.
  */
 export function medirToque() {
   const MINIMO = 44
   const MINIMO_TOPO = 24
+  const LETRA_CAMPO = 16
   const TOPO = ['cf-seta', 'cf-escudo', 'cf-valor', 'cf-fogueira', 'cf-condicoes']
   const TOLERANCIA = 0.5 // arredondamento de rem em px
   const SELETOR = [
@@ -60,6 +63,14 @@ export function medirToque() {
     const minimo = TOPO.some((c) => a.el.classList.contains(c)) ? MINIMO_TOPO : MINIMO
     const w = a.x1 - a.x0, h = a.y1 - a.y0
     if (w + TOLERANCIA < minimo || h + TOLERANCIA < minimo) anotar(a, `${Math.round(w)}×${Math.round(h)}px (mínimo ${minimo})`)
+  }
+
+  // direto nos campos, não em `alvos`: lá o campo dentro de <label> fica de fora
+  for (const el of document.querySelectorAll('select, textarea, input:not([type=checkbox], [type=radio], [type=range], [type=file])')) {
+    if (el.checkVisibility && !el.checkVisibility({ visibilityProperty: true })) continue
+    const letra = px(getComputedStyle(el).fontSize)
+    const classe = el.tagName.toLowerCase() + [...el.classList].map((c) => '.' + c).join('')
+    if (letra + TOLERANCIA < LETRA_CAMPO) anotar({ classe, texto: (el.getAttribute('aria-label') || el.placeholder || '').slice(0, 30) }, `letra de ${letra}px no campo (mínimo ${LETRA_CAMPO})`)
   }
 
   for (let i = 0; i < alvos.length; i++) {

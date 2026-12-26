@@ -27,6 +27,13 @@
 | 11 | Tamanho da letra ajustável (guias: 16px de mínimo, opção até 150–200%) | Feito até 130% — por que não mais: [premissas](premissas.md) → "Letra maior e alvo de toque" |
 | 12 | Controles dentro da área segura (notch, barra do iPhone) | Conferido no código: só o fim da página ia pra baixo da barrinha do iPhone → recuo `safe-area-inset-bottom`. No alto, a barra de status `default` já deixa a página abaixo dela; deitado, a ficha (até 480px) fica no meio, longe do recorte. Falta ver num iPhone |
 
+## Comportamento no toque (26/Dez/2026)
+
+| # | Prática | Estado |
+|---|---|---|
+| 13 | Campo com letra de 16px ou mais: abaixo disso o iPhone dá zoom ao tocar | Feito em Condições e Talentos, que tinham 13,6 a 14,4px; o teste do iPhone mede (`medir-toque.mjs`). Falta ver num iPhone |
+| 14 | Toque sem o clarão cinza, e puxar a página pra baixo sem recarregar | Feito no `html` do `base.css`. Só o aparelho mostra: falta ver num iPhone |
+
 ## Visto e não adotado
 
 | Prática | Por quê |
